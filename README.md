@@ -54,6 +54,16 @@ O fluxo de preparação foi estruturado sob protocolo *cleanroom* com semente fi
 
 ---
 
+## ⚠️ Limitações e Próximos Passos
+
+* **Limitações do escopo atual:** A base representa um retrato transversal (`22/09/2026`), não distinguindo reservas pagas de bloqueios manuais no calendário nem capturando a elasticidade sazonal (Réveillon e Carnaval); além disso, a agregação em 5 macrozonas não captura o prêmio microgeográfico de distância exata à praia ou ao metrô.
+* **Próximos passos:**
+  1. **Engenharia de atributos geoespaciais e textuais:** Calcular distância Haversine até a orla e extrair indicadores binários das principais comodidades em `amenities` (ajustados exclusivamente no conjunto de treino).
+  2. **Modelagem preditiva comparativa:** Treinar regressores regularizados (`Ridge`/`ElasticNet`) e baseados em árvores (`LightGBM`/`CatBoost`) sobre `X_train_prep` e `y_train_prep`, avaliando o erro em BRL em `X_test_prep` (com correção de Smearing).
+  3. **Monitoramento longitudinal:** Incorporar *snapshots* trimestrais subsequentes para separar ocupação real de bloqueios operacionais e monitorar *drift* tarifário.
+
+---
+
 ## 🚀 Como Reproduzir
 
 * **Execução direta na nuvem (recomendado):** Clique no selo **[Open In Colab](https://colab.research.google.com/github/leovenzel/eda-mvp/blob/main/eda_mvp.ipynb)** no topo desta página e selecione **Ambiente de execução → Executar tudo**. O notebook baixa automaticamente a base diretamente deste repositório (`raw.githubusercontent.com/leovenzel/eda-mvp/main/data/listings.csv.gz`), sem necessidade de configuração manual.
